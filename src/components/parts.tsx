@@ -57,7 +57,7 @@ export function Bars({ rows, format, mark }: { rows: { name: string; value: numb
     <div>
       <ul className="space-y-1.5 text-xs">
         {rows.map((r) => (
-          <li key={r.name} className="grid grid-cols-[4.5rem_1fr_3.5rem] items-center gap-2">
+          <li key={r.name} className="grid grid-cols-[5.5rem_1fr_3.5rem] items-center gap-2">
             <span className="truncate text-muted-foreground">{r.name}</span>
             <span className="relative h-3.5" aria-hidden="true">
               <span

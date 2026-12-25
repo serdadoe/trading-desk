@@ -38,7 +38,7 @@ export default function App() {
       <header className="sticky top-0 z-20 border-b bg-background">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4">
           <h1 className="py-3 font-medium">Trading desk</h1>
-          <nav aria-label="Main" className="order-last -mx-2 flex w-full overflow-x-auto sm:order-none sm:mx-0 sm:w-auto">
+          <nav aria-label="Main" className="order-last -mx-2 flex w-full overflow-x-auto [scrollbar-width:none] sm:order-none sm:mx-0 sm:w-auto">
             {PAGES.map((p) => (
               <a
                 key={p.path} href={link(p.path)} aria-current={p === current ? 'page' : undefined}

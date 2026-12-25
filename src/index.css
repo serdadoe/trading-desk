@@ -6,6 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    --text-xs: 0.8125rem;
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
@@ -138,5 +139,9 @@
     }
   html {
     @apply font-sans;
+    font-size: 112.5%; /* every size on the page follows this one */
     }
+  @media (width >= 64rem) {
+    html { font-size: 125%; }
+  }
 }

@@ -19,7 +19,7 @@ export const SLOTS = 3
 const base = (c: Palette) => ({
   autoSize: true,
   layout: {
-    background: { type: ColorType.Solid, color: 'transparent' }, textColor: c.text, fontSize: 11, fontFamily: "'Geist Variable', sans-serif",
+    background: { type: ColorType.Solid, color: 'transparent' }, textColor: c.text, fontSize: 14, fontFamily: "'Geist Variable', sans-serif",
     panes: { separatorColor: c.edge, enableResize: false },
   },
   grid: { vertLines: { visible: false }, horzLines: { color: c.grid } },
@@ -113,7 +113,7 @@ export function PriceChart(props: PriceChartProps) {
       lines.push(...added)
       const pane = chart.panes()[i + 1]
       pane.setStretchFactor(0.22)
-      createTextWatermark(pane, { horzAlign: 'left', vertAlign: 'top', lines: [{ text: p.title, color: c.text, fontSize: 11, fontFamily: "'Geist Variable', sans-serif" }] })
+      createTextWatermark(pane, { horzAlign: 'left', vertAlign: 'top', lines: [{ text: p.title, color: c.text, fontSize: 14, fontFamily: "'Geist Variable', sans-serif" }] })
     })
     const path = chart.addSeries(LineSeries, { ...quiet, color: c.mark, lineWidth: 2, lineStyle: LineStyle.Dashed })
     const stop = chart.addSeries(LineSeries, { ...quiet, color: c.down, lineWidth: 2, lineStyle: LineStyle.Dotted })
@@ -213,7 +213,7 @@ export function PriceChart(props: PriceChartProps) {
           </>
         )}
       </div>
-      <div ref={box} role="img" aria-label={label} className="mt-2" style={{ height: `calc(clamp(300px, 48vh, 480px) + ${panes.length * 96}px)` }} />
+      <div ref={box} role="img" aria-label={label} className="mt-2" style={{ height: `calc(clamp(300px, 48vh, 480px) + ${panes.length * 110}px)` }} />
       {trades.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <Key color={c.mark} d="M5 1 9 9H1Z">Buy (long)</Key>
@@ -240,7 +240,7 @@ function Key({ color, d, children }: { color: string; d: string; children: strin
 export type Series = { name: string; slot: number; points: Point[] }
 
 /** One to three lines on one scale, with the values under the pointer in the legend. */
-export function LineChart({ series, label, format, log = false, hourly = false, height = 260 }: { series: Series[]; label: string; format: (v: number) => string; log?: boolean; hourly?: boolean; height?: number }) {
+export function LineChart({ series, label, format, log = false, hourly = false, height = 320 }: { series: Series[]; label: string; format: (v: number) => string; log?: boolean; hourly?: boolean; height?: number }) {
   const c = useColors()
   const box = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<number | null>(null)
