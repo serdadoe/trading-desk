@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest import mock
 
 import export
-from export import bot, desk, engine
+from export import agents, bot, desk, engine
 
 RULE = {"name": "test-rule", "why": "w", "forced": "f", "hold": 48,
         "long": "close > sma(close, 50) and xrank(ret(close, 24)) > 0.4", "short": "close < sma(close, 50) and btc < sma(btc, 50)"}
@@ -31,7 +31,8 @@ class Export(unittest.TestCase):
                                     (bot, "STATE", root / "state.json"), (bot, "TRADES", root / "trades.csv"), (bot, "LOG", root / "bot.log"),
                                     (bot, "GATE_LOG", root / "gate_log.csv"), (bot, "STRATEGIES", root / "strategies"),
                                     (bot, "STOP", root / "STOP"), (bot, "LIVE", root / "live.json"), (export, "LESSONS", root / "lessons.md"),
-                                    (export, "JOURNAL", root / "journal")):
+                                    (export, "JOURNAL", root / "journal"),
+                                    (agents, "RECORDS", root / "records"), (agents, "SETTINGS", root / "hunt.json"), (agents, "TRIALS", root / "trials.csv")):
             patch = mock.patch.object(target, name, value)
             patch.start()
             self.addCleanup(patch.stop)

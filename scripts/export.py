@@ -6,7 +6,7 @@ from pathlib import Path
 
 DASHBOARD = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(DASHBOARD.parent))
-import bot, desk, engine
+import agents, bot, desk, engine
 from engine import CAP, COINS, FEE, HOUR, RISK, SLIP, START, STOP_VOLS, VAULT
 
 OUT, LESSONS, JOURNAL = DASHBOARD / "public" / "data", engine.ROOT / "lessons.md", engine.ROOT / "journal"
@@ -138,7 +138,8 @@ def overview(ideas):
         "trades": [{"time": stamp(r["time"]), "strategy": r["strategy"], "coin": r["coin"], "side": 1 if r["side"] == "long" else -1, "action": r["action"],
                     "qty": float(r["qty"]), "price": float(r["fill_price"]), "fee": float(r["fee"]), "pnl": float(r["pnl"]), "why": r["why"]} for r in paper_rows],
         "notes": [x[2:] for x in lines if x.startswith("- ") and x[2:].split(":")[0] not in known],
-        "journal": [{"name": p.stem, "text": p.read_text(encoding="utf-8")} for p in sorted(JOURNAL.glob("*.md"), reverse=True)] if JOURNAL.exists() else []}
+        "journal": [{"name": p.stem, "text": p.read_text(encoding="utf-8")} for p in sorted(JOURNAL.glob("*.md"), reverse=True)] if JOURNAL.exists() else [],
+        "agents": agents.overview()}
 
 def main():
     accepted, panel, ideas = {n: engine.rule_id(r) for n, r in bot.accepted().items()}, None, []

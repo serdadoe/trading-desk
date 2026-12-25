@@ -54,7 +54,24 @@ export type Desk = {
   trades: Fill[]
   notes: string[]
   journal: { name: string; text: string }[]
+  agents: Crew
 }
+
+export type Role = 'scout' | 'quant' | 'skeptic' | 'coach'
+export type Settings = { on: boolean; every: number; ideas: number; focus: string; agents: Record<Role, { model: string; extra: string }> }
+
+/** `doing` and `reports` only come from the private page on the desk's own PC. */
+export type Step = { start: number; end: number | null; ms: number; state: 'done' | 'working' | 'stopped'; doing?: string; reports?: string[] }
+export type Round = {
+  id: string
+  start: number
+  end: number | null
+  seen: number
+  state: 'finished' | 'working' | 'stopped'
+  steps: Partial<Record<Role | 'tests', Step>>
+  ideas: { name: string; id: string; sharpe: number; verdict: 'PASS' | 'REJECT' }[]
+}
+export type Crew = { rounds: Round[]; next: number | null; settings: Pick<Settings, 'on' | 'every' | 'ideas'> }
 
 /** `lines` holds one value per practice day for each coin, or under "*" when every coin shares it. */
 export type Pane = { on: 'price' | 'own'; lines: Record<string, Record<string, (number | null)[]>>; levels: number[] }
